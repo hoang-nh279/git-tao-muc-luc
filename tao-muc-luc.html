@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Đọc Truyện</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .toc {
+            float: left;
+            width: 20%;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .toc h3 {
+            color: #d9534f;
+            margin-top: 0;
+        }
+        .toc h5 {
+            margin: 10px 0;
+            cursor: pointer;
+            color: #337ab7;
+        }
+        .toc h5:hover {
+            color: #23527c;
+            text-decoration: underline;
+        }
+        .content {
+            float: right;
+            width: 75%;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .content h2 {
+            color: #d9534f;
+        }
+        .content p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <img src="anh nen.png" height="412" width="286" alt ="Ảnh truyện"/>
+</div>
+
+<div class="toc">
+    <h3>Mục Lục</h3>
+    <h5 onclick="showSection('chapter1')">Chương 1: Khởi đầu</h5>
+    <h5 onclick="showSection('chapter2')">Chương 2: Cuộc phiêu lưu</h5>
+    <h5 onclick="showSection('chapter3')">Chương 3: Kết thúc</h5>
+</div>
+
+<div class="content">
+    <div id="chapter1" class="content-section active">
+        <h2>Chương 1: Khởi đầu</h2>
+        <p>Một ngày mới bắt đầu với ánh nắng rực rỡ. Nhân vật chính tỉnh dậy và bắt đầu hành trình của mình...</p>
+    </div>
+    <div id="chapter2" class="content-section">
+        <h2>Chương 2: Cuộc phiêu lưu</h2>
+        <p>Trên đường đi, anh ta gặp nhiều thử thách và bạn đồng hành mới. Cuộc phiêu lưu trở nên hấp dẫn hơn...</p>
+    </div>
+    <div id="chapter3" class="content-section">
+        <h2>Chương 3: Kết thúc</h2>
+        <p>Sau bao gian nan, nhân vật chính đạt được mục tiêu và sống hạnh phúc mãi mãi...</p>
+    </div>
+</div>
+
+<script>
+    function showSection(chapterId) {
+        // Ẩn tất cả các section
+        const sections = document.getElementsByClassName('content-section');
+        for (let section of sections) {
+            section.classList.remove('active');
+        }
+        // Hiển thị section được chọn
+        document.getElementById(chapterId).classList.add('active');
+    }
+</script>
+</body>
+</html>
